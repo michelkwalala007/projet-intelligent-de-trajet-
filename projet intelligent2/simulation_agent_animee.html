@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_39833f760bbcdce8545b389f9bdb31f9 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <script>
+        // Données de la route
+        const route = [[-4.340837, 15.313868], [-4.340781, 15.313803], [-4.340757, 15.313792], [-4.340737, 15.313774], [-4.340617, 15.313778], [-4.340456, 15.313831], [-4.340279, 15.313888], [-4.340186, 15.313918], [-4.33968, 15.314063], [-4.339118, 15.314187], [-4.338583, 15.314315], [-4.338088, 15.314414], [-4.337525, 15.314534], [-4.336936, 15.314636], [-4.336395, 15.314723], [-4.335806, 15.314789], [-4.335276, 15.314851], [-4.33516, 15.314866], [-4.334729, 15.314892], [-4.334178, 15.314933], [-4.334015, 15.314946], [-4.333706, 15.314943], [-4.333646, 15.314942], [-4.333401, 15.314927], [-4.333325, 15.31492], [-4.333263, 15.314911], [-4.333208, 15.314903], [-4.333027, 15.314864], [-4.332696, 15.314772], [-4.332541, 15.31473], [-4.332366, 15.31468], [-4.332302, 15.314698], [-4.332222, 15.314678], [-4.332111, 15.314652], [-4.331949, 15.314591], [-4.331882, 15.314565], [-4.331725, 15.314521], [-4.331608, 15.314482], [-4.331491, 15.314447], [-4.331382, 15.314411], [-4.331302, 15.314384], [-4.331187, 15.314345], [-4.331136, 15.314327], [-4.331099, 15.314284], [-4.330863, 15.314229], [-4.330659, 15.314186], [-4.330517, 15.314157], [-4.330413, 15.314143], [-4.330293, 15.314133], [-4.330163, 15.314131], [-4.329984, 15.314134], [-4.329861, 15.314143], [-4.329773, 15.314151], [-4.329652, 15.314161], [-4.329571, 15.314155], [-4.329497, 15.314135], [-4.329321, 15.314073], [-4.329255, 15.314051], [-4.329156, 15.314019], [-4.328761, 15.313901], [-4.328285, 15.313761], [-4.327692, 15.313628], [-4.327143, 15.313461], [-4.326616, 15.3133], [-4.326119, 15.313158], [-4.325606, 15.313012], [-4.325136, 15.312876], [-4.324642, 15.312734], [-4.324134, 15.312579], [-4.324044, 15.312552], [-4.32357, 15.312408], [-4.323102, 15.312266], [-4.32209, 15.311982], [-4.321899, 15.312668], [-4.32171, 15.313287], [-4.321543, 15.313905], [-4.32137, 15.314496], [-4.32099, 15.315776], [-4.320527, 15.315633], [-4.320005, 15.315482], [-4.319922, 15.315458], [-4.319607, 15.316529], [-4.319419, 15.317221], [-4.318912, 15.317088], [-4.31862, 15.317012], [-4.318356, 15.316938], [-4.317855, 15.316791], [-4.317431, 15.316679], [-4.316945, 15.316542], [-4.316424, 15.316417], [-4.315796, 15.316244], [-4.315382, 15.316129], [-4.314925, 15.316012], [-4.314888, 15.316003], [-4.314755, 15.31599], [-4.314649, 15.315993], [-4.314562, 15.315968], [-4.314195, 15.315852], [-4.313828, 15.315767], [-4.313362, 15.315639], [-4.31287, 15.315465], [-4.312391, 15.31533], [-4.311933, 15.315207], [-4.311467, 15.315056], [-4.310929, 15.314938], [-4.310592, 15.314879], [-4.310484, 15.314859], [-4.310354, 15.314815], [-4.310343, 15.314857], [-4.310113, 15.315779], [-4.310048, 15.316013], [-4.309844, 15.316747], [-4.309558, 15.317732], [-4.309149, 15.317615], [-4.308657, 15.317467], [-4.307783, 15.317232], [-4.307424, 15.317131], [-4.307242, 15.317066], [-4.306291, 15.316797], [-4.3055, 15.316546], [-4.305274, 15.316481], [-4.30474, 15.316325], [-4.30465, 15.316298], [-4.304399, 15.316224], [-4.303812, 15.316049], [-4.303298, 15.31591], [-4.302943, 15.315816], [-4.302745, 15.315764], [-4.302618, 15.315715], [-4.30248, 15.315686], [-4.302384, 15.315671], [-4.302283, 15.315686], [-4.302101, 15.315823], [-4.301957, 15.315957], [-4.30193, 15.315976], [-4.301813, 15.316039], [-4.301809, 15.316292], [-4.301808, 15.316353], [-4.301798, 15.316427]];
+        const chemin = ["Rond-point Victoire", "Avenue du 30 Juin", "Place de la Gare", "Gare Centrale"];
+        let currentIndex = 0;
+        let isPlaying = false;
+        let animationSpeed = 50; // ms entre chaque point
+        let animationTimer = null;
+        
+        // Exposer les fonctions dans la portée globale
+        window.findAgentMarker = function() {
+            // Si déjà trouvé, le retourner
+            if (window.agentMarker) {
+                return window.agentMarker;
+            }
+            
+            if (!window._map) {
+                console.log('⚠️ Carte non trouvée');
+                return null;
+            }
+            
+            // Chercher TOUS les marqueurs et trouver celui avec l'emoji voiture
+            let foundMarker = null;
+            window._map.eachLayer(function(layer) {
+                if (layer instanceof L.Marker && !foundMarker) {
+                    // Vérifier l'icône
+                    if (layer._icon) {
+                        const iconHtml = layer._icon.innerHTML || '';
+                        // Chercher l'emoji voiture dans le HTML
+                        if (iconHtml.includes('🚗')) {
+                            foundMarker = layer;
+                            window.agentMarker = layer;
+                            console.log('✅ Marqueur trouvé (créé par Folium)');
+                            return false; // Arrêter la recherche
+                        }
+                    }
+                }
+            });
+            
+            // Si pas trouvé, créer un nouveau marqueur en JavaScript
+            if (!foundMarker) {
+                console.log('⚠️ Marqueur Folium non trouvé, création d'un nouveau marqueur...');
+                const agentIcon = L.divIcon({
+                    html: '<div style="font-size: 30px; text-align: center; background: white; border-radius: 50%; width: 40px; height: 40px; border: 3px solid #007bff; box-shadow: 0 2px 5px rgba(0,0,0,0.3); line-height: 40px;">🚗</div>',
+                    iconSize: [40, 40],
+                    iconAnchor: [20, 20]
+                });
+                
+                const startPoint = route[0];
+                foundMarker = L.marker([startPoint[0], startPoint[1]], {
+                    icon: agentIcon,
+                    zIndexOffset: 1000
+                }).addTo(window._map);
+                
+                window.agentMarker = foundMarker;
+                console.log('✅ Nouveau marqueur créé en JavaScript');
+            }
+            
+            return window.agentMarker;
+        };
+        
+        // Fonction pour déplacer l'agent
+        window.moveAgent = function() {
+            if (!isPlaying || currentIndex >= route.length) {
+                isPlaying = false;
+                document.getElementById('status').innerHTML = '<strong>✅ Simulation terminée</strong>';
+                document.getElementById('playBtn').style.display = 'inline-block';
+                document.getElementById('pauseBtn').style.display = 'none';
+                return;
+            }
+            
+            const [lat, lon] = route[currentIndex];
+            const marker = window.findAgentMarker();
+            
+            if (marker) {
+                marker.setLatLng([lat, lon]);
+                
+                // Mettre à jour le statut
+                const progress = Math.round((currentIndex / route.length) * 100);
+                const currentSegment = window.getCurrentSegment(currentIndex);
+                document.getElementById('status').innerHTML = 
+                    `<strong>🚗 Agent en mouvement...</strong><br>` +
+                    `Progression: ${progress}%<br>` +
+                    `📍 ${currentSegment}`;
+                
+                // Centrer la carte sur l'agent (optionnel)
+                if (window._map) {
+                    window._map.setView([lat, lon], window._map.getZoom(), {animate: false});
+                }
+            }
+            
+            currentIndex++;
+            animationTimer = setTimeout(window.moveAgent, animationSpeed);
+        };
+        
+        window.getCurrentSegment = function(index) {
+            const segmentLength = route.length / (chemin.length - 1);
+            const segmentIndex = Math.min(Math.floor(index / segmentLength), chemin.length - 2);
+            if (segmentIndex >= 0 && segmentIndex < chemin.length - 1) {
+                return `${chemin[segmentIndex]} → ${chemin[segmentIndex + 1]}`;
+            }
+            return chemin[chemin.length - 1];
+        };
+        
+        // Contrôles
+        window.startSimulation = function() {
+            // Toujours essayer de trouver le marqueur avant de démarrer
+            const marker = window.findAgentMarker();
+            
+            if (!marker) {
+                console.error('❌ Marqueur non trouvé');
+                alert('⚠️ Marqueur de l'agent non trouvé.\n\nVeuillez :\n1. Attendre 3-4 secondes après le chargement\n2. Actualiser la page\n3. Vérifier la console (F12)');
+                return;
+            }
+            
+            console.log('▶️ Démarrage de la simulation...');
+            
+            if (currentIndex >= route.length) {
+                currentIndex = 0; // Réinitialiser
+            }
+            
+            // Repositionner le marqueur au départ
+            if (route.length > 0) {
+                const [lat, lon] = route[0];
+                marker.setLatLng([lat, lon]);
+                currentIndex = 0;
+                if (window._map) {
+                    window._map.setView([lat, lon], window._map.getZoom());
+                }
+            }
+            
+            isPlaying = true;
+            document.getElementById('playBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            document.getElementById('status').innerHTML = '<strong style="color: blue;">▶️ Simulation en cours...</strong>';
+            
+            // Démarrer l'animation
+            window.moveAgent();
+        };
+        
+        window.pauseSimulation = function() {
+            isPlaying = false;
+            if (animationTimer) {
+                clearTimeout(animationTimer);
+            }
+            document.getElementById('playBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('status').innerHTML = '<strong>⏸️ Simulation en pause</strong>';
+        };
+        
+        window.resetSimulation = function() {
+            isPlaying = false;
+            if (animationTimer) {
+                clearTimeout(animationTimer);
+            }
+            currentIndex = 0;
+            const marker = window.findAgentMarker();
+            if (marker && route.length > 0) {
+                const [lat, lon] = route[0];
+                marker.setLatLng([lat, lon]);
+                if (window._map) {
+                    window._map.setView([lat, lon], window._map.getZoom());
+                }
+            }
+            document.getElementById('playBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('status').innerHTML = '<strong>Prêt à démarrer</strong>';
+        };
+        
+        window.changeSpeed = function(speed) {
+            animationSpeed = speed;
+            const speedText = speed === 20 ? 'Rapide' : speed === 50 ? 'Normale' : 'Lente';
+            document.getElementById('speedDisplay').textContent = `Vitesse: ${speedText}`;
+        };
+        
+        // Initialiser après le chargement de la carte
+        window.addEventListener('load', function() {
+            // Attendre que la carte Leaflet soit complètement chargée
+            setTimeout(function() {
+                const marker = window.findAgentMarker();
+                
+                if (marker) {
+                    console.log('✅ Marqueur de l'agent initialisé avec succès !');
+                    document.getElementById('status').innerHTML = '<strong style="color: green;">✅ Prêt - Cliquez sur Démarrer</strong>';
+                } else {
+                    console.error('❌ Impossible de trouver ou créer le marqueur');
+                    document.getElementById('status').innerHTML = '<strong style="color: red;">❌ Erreur - Actualisez la page</strong>';
+                }
+            }, 2000);
+        });
+        </script>
+        
+    
+        <div style="position: fixed; 
+                    top: 10px; right: 10px; width: 300px; 
+                    background-color: white; border:2px solid #007bff; z-index:9999; 
+                    font-size:14px; padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+        <h3 style="margin-top: 0; color: #007bff;">🤖 Simulation Agent Intelligent</h3>
+        
+        <div id="status" style="margin: 10px 0; padding: 8px; background: #f0f0f0; border-radius: 4px;">
+            Prêt à démarrer
+        </div>
+        
+        <div style="margin: 10px 0;">
+            <button id="playBtn" onclick="startSimulation()" 
+                    style="padding: 8px 15px; margin: 5px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                ▶️ Démarrer
+            </button>
+            <button id="pauseBtn" onclick="pauseSimulation()" 
+                    style="display: none; padding: 8px 15px; margin: 5px; background: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer;">
+                ⏸️ Pause
+            </button>
+            <button onclick="resetSimulation()" 
+                    style="padding: 8px 15px; margin: 5px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                🔄 Réinitialiser
+            </button>
+        </div>
+        
+        <div style="margin: 10px 0;">
+            <label>Vitesse:</label><br>
+            <button onclick="changeSpeed(20)" style="padding: 5px 10px; margin: 2px; font-size: 12px;">Rapide</button>
+            <button onclick="changeSpeed(50)" style="padding: 5px 10px; margin: 2px; font-size: 12px;">Normale</button>
+            <button onclick="changeSpeed(100)" style="padding: 5px 10px; margin: 2px; font-size: 12px;">Lente</button>
+            <div id="speedDisplay" style="margin-top: 5px; color: #666;">Vitesse: Normale</div>
+        </div>
+        
+        <hr style="margin: 10px 0;">
+        <div style="font-size: 12px; color: #666;">
+            <strong>Chemin optimal:</strong><br>
+            Rond-point Victoire → Avenue du 30 Juin → Place de la Gare → Gare Centrale
+        </div>
+        </div>
+        
+    
+        <script>
+        // Exposer la carte Leaflet globalement
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                // Trouver toutes les cartes Leaflet
+                const mapDivs = document.querySelectorAll('.folium-map');
+                if (mapDivs.length > 0) {
+                    const mapDiv = mapDivs[0];
+                    if (mapDiv._leaflet_id) {
+                        // Récupérer l'instance de la carte depuis Leaflet
+                        window._map = L.map._instances[mapDiv._leaflet_id];
+                        if (!window._map) {
+                            // Alternative: chercher dans tous les objets Leaflet
+                            for (let id in L.map._instances) {
+                                window._map = L.map._instances[id];
+                                break;
+                            }
+                        }
+                    }
+                }
+                
+                // Trouver le marqueur de l'agent en cherchant dans toutes les couches
+                if (window._map) {
+                    window._map.eachLayer(function(layer) {
+                        if (layer instanceof L.Marker) {
+                            const iconElement = layer._icon;
+                            if (iconElement) {
+                                const html = iconElement.innerHTML || '';
+                                if (html.includes('agent-vehicle') || html.includes('🚗')) {
+                                    window.agentMarker = layer;
+                                    console.log('✅ Marqueur de l'agent trouvé');
+                                }
+                            }
+                        }
+                    });
+                }
+            }, 2000);
+        });
+        </script>
+        
+    
+            <div class="folium-map" id="map_39833f760bbcdce8545b389f9bdb31f9" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_39833f760bbcdce8545b389f9bdb31f9 = L.map(
+                "map_39833f760bbcdce8545b389f9bdb31f9",
+                {
+                    center: [-4.3232, 15.315042857142856],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_20f5f678a31fb32aafbbd7e529e2dd75 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_20f5f678a31fb32aafbbd7e529e2dd75.addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var marker_102cf1f7571cfcdd961f950bbc20fa85 = L.marker(
+                [-4.3408, 15.3139],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_4691574fa97a913ff775b7a0bf9d9feb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f1e5b73e15ae19bd1a667be21d21a046 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6b0bfd7c0b4c25c073555f5dcc3cf5d = $(`<div id="html_f6b0bfd7c0b4c25c073555f5dcc3cf5d" style="width: 100.0%; height: 100.0%;"><b>Rond-point Victoire</b></div>`)[0];
+                popup_f1e5b73e15ae19bd1a667be21d21a046.setContent(html_f6b0bfd7c0b4c25c073555f5dcc3cf5d);
+            
+        
+
+        marker_102cf1f7571cfcdd961f950bbc20fa85.bindPopup(popup_f1e5b73e15ae19bd1a667be21d21a046)
+        ;
+
+        
+    
+    
+            marker_102cf1f7571cfcdd961f950bbc20fa85.bindTooltip(
+                `<div>
+                     Rond-point Victoire
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_102cf1f7571cfcdd961f950bbc20fa85.setIcon(icon_4691574fa97a913ff775b7a0bf9d9feb);
+            
+    
+            var marker_350c9322774ccb337e5584c1ef409d6f = L.marker(
+                [-4.3016, 15.3164],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_230e1c8b75ebafbda80ba34620b4bd6b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "stop",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fce6a44f9c5e7f027800bdbdd4b4caee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09629791d2290170ee0f4c3ab18126f4 = $(`<div id="html_09629791d2290170ee0f4c3ab18126f4" style="width: 100.0%; height: 100.0%;"><b>Gare Centrale</b></div>`)[0];
+                popup_fce6a44f9c5e7f027800bdbdd4b4caee.setContent(html_09629791d2290170ee0f4c3ab18126f4);
+            
+        
+
+        marker_350c9322774ccb337e5584c1ef409d6f.bindPopup(popup_fce6a44f9c5e7f027800bdbdd4b4caee)
+        ;
+
+        
+    
+    
+            marker_350c9322774ccb337e5584c1ef409d6f.bindTooltip(
+                `<div>
+                     Gare Centrale
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_350c9322774ccb337e5584c1ef409d6f.setIcon(icon_230e1c8b75ebafbda80ba34620b4bd6b);
+            
+    
+            var marker_ced327ca0d62af5e47482fb06ff8e61a = L.marker(
+                [-4.33, 15.3145],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_e807914981df55e9bfc3ff64d127a254 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7fe316862f7b40d6241a90ff6c340479 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f038064c2e81b56106ddcad8fc2d68f5 = $(`<div id="html_f038064c2e81b56106ddcad8fc2d68f5" style="width: 100.0%; height: 100.0%;"><b>Avenue Kasa-Vubu</b></div>`)[0];
+                popup_7fe316862f7b40d6241a90ff6c340479.setContent(html_f038064c2e81b56106ddcad8fc2d68f5);
+            
+        
+
+        marker_ced327ca0d62af5e47482fb06ff8e61a.bindPopup(popup_7fe316862f7b40d6241a90ff6c340479)
+        ;
+
+        
+    
+    
+            marker_ced327ca0d62af5e47482fb06ff8e61a.bindTooltip(
+                `<div>
+                     Avenue Kasa-Vubu
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ced327ca0d62af5e47482fb06ff8e61a.setIcon(icon_e807914981df55e9bfc3ff64d127a254);
+            
+    
+            var marker_48b7bf6f6d12ee030f64a2588b32404d = L.marker(
+                [-4.32, 15.3155],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_35aa23c897eaeed2b703a7c27df715ac = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a050ba94a420ba1867d0355588302934 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0afa7a7a5223d6d1176f9703b9bc1290 = $(`<div id="html_0afa7a7a5223d6d1176f9703b9bc1290" style="width: 100.0%; height: 100.0%;"><b>Avenue du 30 Juin</b></div>`)[0];
+                popup_a050ba94a420ba1867d0355588302934.setContent(html_0afa7a7a5223d6d1176f9703b9bc1290);
+            
+        
+
+        marker_48b7bf6f6d12ee030f64a2588b32404d.bindPopup(popup_a050ba94a420ba1867d0355588302934)
+        ;
+
+        
+    
+    
+            marker_48b7bf6f6d12ee030f64a2588b32404d.bindTooltip(
+                `<div>
+                     Avenue du 30 Juin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_48b7bf6f6d12ee030f64a2588b32404d.setIcon(icon_35aa23c897eaeed2b703a7c27df715ac);
+            
+    
+            var marker_92706d2b588e897e0cf0686a76874959 = L.marker(
+                [-4.31, 15.316],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_a902db9b0cd394fab58c53337da2a73d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72ab6d83898fef14997a2579043574d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fce81eae4fafe6275679ab8cad05b48 = $(`<div id="html_1fce81eae4fafe6275679ab8cad05b48" style="width: 100.0%; height: 100.0%;"><b>Place de la Gare</b></div>`)[0];
+                popup_72ab6d83898fef14997a2579043574d8.setContent(html_1fce81eae4fafe6275679ab8cad05b48);
+            
+        
+
+        marker_92706d2b588e897e0cf0686a76874959.bindPopup(popup_72ab6d83898fef14997a2579043574d8)
+        ;
+
+        
+    
+    
+            marker_92706d2b588e897e0cf0686a76874959.bindTooltip(
+                `<div>
+                     Place de la Gare
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_92706d2b588e897e0cf0686a76874959.setIcon(icon_a902db9b0cd394fab58c53337da2a73d);
+            
+    
+            var marker_f484ab396f13bf9d15abfcc51577c839 = L.marker(
+                [-4.335, 15.314],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_2682cff87fe6d7b9922d3c68c231afd6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1151c79ed27e0f2b1c3ed052ef2329a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9faa005dda507551dae439449f2fe081 = $(`<div id="html_9faa005dda507551dae439449f2fe081" style="width: 100.0%; height: 100.0%;"><b>Boulevard Lumumba</b></div>`)[0];
+                popup_1151c79ed27e0f2b1c3ed052ef2329a6.setContent(html_9faa005dda507551dae439449f2fe081);
+            
+        
+
+        marker_f484ab396f13bf9d15abfcc51577c839.bindPopup(popup_1151c79ed27e0f2b1c3ed052ef2329a6)
+        ;
+
+        
+    
+    
+            marker_f484ab396f13bf9d15abfcc51577c839.bindTooltip(
+                `<div>
+                     Boulevard Lumumba
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f484ab396f13bf9d15abfcc51577c839.setIcon(icon_2682cff87fe6d7b9922d3c68c231afd6);
+            
+    
+            var marker_89c8add4cee74ebacd3d1699fa5cabc0 = L.marker(
+                [-4.325, 15.315],
+                {
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var icon_6b59e90aa52989f5290511cd945bc67a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d043d3516e59b00241eafa2bebf454e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3107c6d958eae3f22a7725e5cd74b73e = $(`<div id="html_3107c6d958eae3f22a7725e5cd74b73e" style="width: 100.0%; height: 100.0%;"><b>Avenue Batetela</b></div>`)[0];
+                popup_7d043d3516e59b00241eafa2bebf454e.setContent(html_3107c6d958eae3f22a7725e5cd74b73e);
+            
+        
+
+        marker_89c8add4cee74ebacd3d1699fa5cabc0.bindPopup(popup_7d043d3516e59b00241eafa2bebf454e)
+        ;
+
+        
+    
+    
+            marker_89c8add4cee74ebacd3d1699fa5cabc0.bindTooltip(
+                `<div>
+                     Avenue Batetela
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_89c8add4cee74ebacd3d1699fa5cabc0.setIcon(icon_6b59e90aa52989f5290511cd945bc67a);
+            
+    
+            var poly_line_fc06df3ea13cfc3f09e5039012bc9f4b = L.polyline(
+                [[-4.340837, 15.313868], [-4.340781, 15.313803], [-4.340757, 15.313792], [-4.340737, 15.313774], [-4.340617, 15.313778], [-4.340456, 15.313831], [-4.340279, 15.313888], [-4.340186, 15.313918], [-4.33968, 15.314063], [-4.339118, 15.314187], [-4.338583, 15.314315], [-4.338088, 15.314414], [-4.337525, 15.314534], [-4.336936, 15.314636], [-4.336395, 15.314723], [-4.335806, 15.314789], [-4.335276, 15.314851], [-4.33516, 15.314866], [-4.334729, 15.314892], [-4.334178, 15.314933], [-4.334015, 15.314946], [-4.333706, 15.314943], [-4.333646, 15.314942], [-4.333401, 15.314927], [-4.333325, 15.31492], [-4.333263, 15.314911], [-4.333208, 15.314903], [-4.333027, 15.314864], [-4.332696, 15.314772], [-4.332541, 15.31473], [-4.332366, 15.31468], [-4.332302, 15.314698], [-4.332222, 15.314678], [-4.332111, 15.314652], [-4.331949, 15.314591], [-4.331882, 15.314565], [-4.331725, 15.314521], [-4.331608, 15.314482], [-4.331491, 15.314447], [-4.331382, 15.314411], [-4.331302, 15.314384], [-4.331187, 15.314345], [-4.331136, 15.314327], [-4.331099, 15.314284], [-4.330863, 15.314229], [-4.330659, 15.314186], [-4.330517, 15.314157], [-4.330413, 15.314143], [-4.330293, 15.314133], [-4.330163, 15.314131], [-4.329984, 15.314134], [-4.329861, 15.314143], [-4.329773, 15.314151], [-4.329652, 15.314161], [-4.329571, 15.314155], [-4.329497, 15.314135], [-4.329321, 15.314073], [-4.329255, 15.314051], [-4.329156, 15.314019], [-4.328761, 15.313901], [-4.328285, 15.313761], [-4.327692, 15.313628], [-4.327143, 15.313461], [-4.326616, 15.3133], [-4.326119, 15.313158], [-4.325606, 15.313012], [-4.325136, 15.312876], [-4.324642, 15.312734], [-4.324134, 15.312579], [-4.324044, 15.312552], [-4.32357, 15.312408], [-4.323102, 15.312266], [-4.32209, 15.311982], [-4.321899, 15.312668], [-4.32171, 15.313287], [-4.321543, 15.313905], [-4.32137, 15.314496], [-4.32099, 15.315776], [-4.320527, 15.315633], [-4.320005, 15.315482], [-4.319922, 15.315458], [-4.319607, 15.316529], [-4.319419, 15.317221], [-4.318912, 15.317088], [-4.31862, 15.317012], [-4.318356, 15.316938], [-4.317855, 15.316791], [-4.317431, 15.316679], [-4.316945, 15.316542], [-4.316424, 15.316417], [-4.315796, 15.316244], [-4.315382, 15.316129], [-4.314925, 15.316012], [-4.314888, 15.316003], [-4.314755, 15.31599], [-4.314649, 15.315993], [-4.314562, 15.315968], [-4.314195, 15.315852], [-4.313828, 15.315767], [-4.313362, 15.315639], [-4.31287, 15.315465], [-4.312391, 15.31533], [-4.311933, 15.315207], [-4.311467, 15.315056], [-4.310929, 15.314938], [-4.310592, 15.314879], [-4.310484, 15.314859], [-4.310354, 15.314815], [-4.310343, 15.314857], [-4.310113, 15.315779], [-4.310048, 15.316013], [-4.309844, 15.316747], [-4.309558, 15.317732], [-4.309149, 15.317615], [-4.308657, 15.317467], [-4.307783, 15.317232], [-4.307424, 15.317131], [-4.307242, 15.317066], [-4.306291, 15.316797], [-4.3055, 15.316546], [-4.305274, 15.316481], [-4.30474, 15.316325], [-4.30465, 15.316298], [-4.304399, 15.316224], [-4.303812, 15.316049], [-4.303298, 15.31591], [-4.302943, 15.315816], [-4.302745, 15.315764], [-4.302618, 15.315715], [-4.30248, 15.315686], [-4.302384, 15.315671], [-4.302283, 15.315686], [-4.302101, 15.315823], [-4.301957, 15.315957], [-4.30193, 15.315976], [-4.301813, 15.316039], [-4.301809, 15.316292], [-4.301808, 15.316353], [-4.301798, 15.316427]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 5}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+        var popup_2dcd36589b1108368f5a380b6d4b66e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d75512d7c23a1b3a7d5059c662fda47 = $(`<div id="html_2d75512d7c23a1b3a7d5059c662fda47" style="width: 100.0%; height: 100.0%;">Route optimale</div>`)[0];
+                popup_2dcd36589b1108368f5a380b6d4b66e9.setContent(html_2d75512d7c23a1b3a7d5059c662fda47);
+            
+        
+
+        poly_line_fc06df3ea13cfc3f09e5039012bc9f4b.bindPopup(popup_2dcd36589b1108368f5a380b6d4b66e9)
+        ;
+
+        
+    
+    
+            var marker_f19b0c8506f010715e2b7795234752a8 = L.marker(
+                [-4.340837, 15.313868],
+                {
+  "name": "agent_marker",
+}
+            ).addTo(map_39833f760bbcdce8545b389f9bdb31f9);
+        
+    
+            var div_icon_8768e5c9233639f16d158169a37be40c = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 30px; text-align: center;\"\u003e\ud83d\ude97\u003c/div\u003e",
+  "iconSize": [40, 40],
+  "iconAnchor": [20, 20],
+  "className": "empty",
+});
+        
+    
+        var popup_8d0979d312d23f6e9afaac2cf0d12ad8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b237a4016c9b43b4ebb5df448e2d32bb = $(`<div id="html_b237a4016c9b43b4ebb5df448e2d32bb" style="width: 100.0%; height: 100.0%;">Agent Intelligent</div>`)[0];
+                popup_8d0979d312d23f6e9afaac2cf0d12ad8.setContent(html_b237a4016c9b43b4ebb5df448e2d32bb);
+            
+        
+
+        marker_f19b0c8506f010715e2b7795234752a8.bindPopup(popup_8d0979d312d23f6e9afaac2cf0d12ad8)
+        ;
+
+        
+    
+    
+            marker_f19b0c8506f010715e2b7795234752a8.bindTooltip(
+                `<div>
+                     🚗 Agent
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f19b0c8506f010715e2b7795234752a8.setIcon(div_icon_8768e5c9233639f16d158169a37be40c);
+            
+</script>
+</html>
